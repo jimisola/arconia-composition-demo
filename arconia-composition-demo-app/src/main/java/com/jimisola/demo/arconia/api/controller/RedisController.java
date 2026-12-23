@@ -1,6 +1,7 @@
 package com.jimisola.demo.arconia.api.controller;
 
 import io.opentelemetry.api.metrics.LongCounter;
+import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.metrics.Meter;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,8 @@ public class RedisController {
     private final LongCounter redisKeysCreatedCounter;
     private final LongCounter redisKeysDeletedCounter;
 
-    public RedisController(RedisTemplate<String, String> stringRedisTemplate, Meter meter) {
+    public RedisController(RedisTemplate<String, String> stringRedisTemplate, OpenTelemetry openTelemetry) {
+        Meter meter = openTelemetry.getMeter("com.jimisola.demo.arconia");
         this.stringRedisTemplate = stringRedisTemplate;
         
         // OpenTelemetry metrics - demonstrating direct OTel API usage alongside Micrometer
