@@ -5,7 +5,7 @@ package com.jimisola.demo.gradle.plugins.observability;
  */
 public final class Versions {
     
-    public static final String ARCONIA_VERSION = "0.21.0";
+    public static final String ARCONIA_VERSION = "0.33.0";
     
     private Versions() {
         throw new UnsupportedOperationException("Utility class");
